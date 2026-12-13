@@ -9,13 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="https://kit.fontawesome.com/5f25ea98df.js"></script>
 </head>
 <body>
   <header class="site-header site-header--home">
     <div class="container">
       <a class="logo" href="index.html"><span class="logo-mark"></span>Calico Media</a>
       <nav aria-label="Main">
-        <ul class="nav-links">
+        <ul class="nav-links home-nav--links">
           <li><a href="#playbook">Growth playbook</a></li>
           <li><a href="features.html">Features</a></li>
           <li><a href="pricing.html">Pricing</a></li>
@@ -23,6 +24,36 @@
           <li><a href="contact.html">Contact</a></li>
           <li><a class="btn" href="contact.html">Book a demo</a></li>
         </ul>
+        <!-- burger menu -->
+        <button class="btn__menu" onclick="openMenu()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <!-- menu backdrop -->
+         <div class="menu__backdrop">
+          <button class="btn__menu btn__menu--close" onclick="closeMenu()">
+            <i class="fas fa-times"></i>
+          </button>
+          <ul class="menu__links">
+            <li class="menu__list">
+              <a href="#playbook" class="menu__link" onclick="closeMenu()">Growth playbook</a>
+            </li>
+            <li class="menu__list">
+              <a href="features.html" class="menu__link" onclick="closeMenu()">Features</a>
+            </li>
+            <li class="menu__list">
+              <a href="pricing.html" class="menu__link" onclick="closeMenu()">Pricing</a>
+            </li>
+            <li class="menu__list">
+              <a href="about.html" class="menu__link" onclick="closeMenu()">About</a>
+            </li>
+            <li class="menu__list">
+              <a href="contact.html" class="menu__link" onclick="closeMenu()">Contact</a>
+            </li>
+            <li class="menu__list">
+              <a class="btn menu__link" href="contact.html" onclick="closeMenu()">Book a demo</a>
+            </li>
+          </ul>
+         </div>
       </nav>
     </div>
   </header>
@@ -186,5 +217,6 @@
       </div>
     </div>
   </footer>
+  <script src="js/index.js"></script>
 </body>
 </html>
