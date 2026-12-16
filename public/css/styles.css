@@ -421,7 +421,6 @@ img {
 
 .feature-media img {
   display: block;
-  
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
