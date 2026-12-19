@@ -1,5 +1,13 @@
+
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
+
+// Record when the form loads
+const formLoadedAt = Date.now();
+
+// Honeypot and timing protection
+const honeypot = document.getElementById('website');
+const MIN_FILL_TIME_MS = 3000;
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -9,7 +17,21 @@ form.addEventListener('submit', async (event) => {
   statusEl.textContent = '';
   statusEl.className = 'form-status';
 
+  // Check for spam BEFORE sending the request
+  const tooFast = !formLoadedAt || !Number.isFinite(formLoadedAt) || Date.now() - formLoadedAt < MIN_FILL_TIME_MS;
+
+  if (honeypot.value || tooFast) {
+    form.reset();
+    statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+    statusEl.classList.add('form-status--success');
+    button.disabled = false;
+    return;
+  }
+
   const data = Object.fromEntries(new FormData(form));
+
+  // Timestamp: send the time the form loaded
+  data.formLoadedAt = formLoadedAt;
 
   try {
     const response = await fetch('/contact', {
